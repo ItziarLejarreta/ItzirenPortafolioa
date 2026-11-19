@@ -30,9 +30,9 @@
       --mendi: #496A62;
       --bihotz: #9E412B;
 
-      --harri-soft: rgba(227, 225, 220, 0.72);
-      --harri-mute: rgba(227, 225, 220, 0.5);
-      --harri-faint: rgba(227, 225, 220, 0.14);
+      --harri-soft: rgba(227, 225, 220, 0.93);
+      --harri-mute: rgba(227, 225, 220, 0.84);
+      --harri-faint: rgba(227, 225, 220, 0.23);
       --mendi-soft: rgba(73, 106, 98, 0.42);
       --mendi-faint: rgba(73, 106, 98, 0.22);
 
@@ -60,7 +60,7 @@
       color: var(--harri);
       font-family: var(--text);
       font-size: 16px;
-      font-weight: 300;
+      font-weight: 400;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
@@ -98,24 +98,27 @@
       text-decoration-color: transparent;
     }
 
-    /* Pulso mínimo del corazón del isotipo embebido. */
+    /* Dos latidos suaves, visibles, manteniendo la identidad original. */
     .intro-pulse #begiBarruBihotz {
       transform-box: fill-box;
       transform-origin: center;
-      animation: begiBarruBihotz 5.2s ease-in-out infinite;
-      will-change: transform, opacity;
-      filter: drop-shadow(0 0 4px rgba(158, 65, 43, 0.55));
+      animation: begiBarruBihotz 4.2s ease-in-out infinite;
+    }
+
+    /* Ligera respiración del isotipo completo: no es una animación invasiva. */
+    .intro-pulse svg {
+      animation: begiArnasa 6s ease-in-out infinite;
     }
 
     /* ---------- Isotipo del intro ---------- */
     .intro-pulse {
       flex: 0 0 auto;
       display: block;
-      width: 78px;
+      width: 86px;
       aspect-ratio: 703.206 / 371.999;
       justify-self: center;
       align-self: center;
-      opacity: 0.85;
+      opacity: 1;
       line-height: 0;
     }
 
@@ -127,22 +130,31 @@
     }
 
     @keyframes begiBarruBihotz {
-      0%, 100% {
+      0%, 15%, 39%, 100% {
         transform: scale(1);
-        opacity: 0.78;
+        opacity: 0.82;
+        filter: drop-shadow(0 0 2px rgba(158, 65, 43, 0.25));
       }
-      40% {
-        transform: scale(1.06);
+      21% {
+        transform: scale(1.38);
         opacity: 1;
+        filter: drop-shadow(0 0 11px rgba(158, 65, 43, 0.95));
       }
-      55% {
-        transform: scale(1.02);
-        opacity: 0.92;
+      28% {
+        transform: scale(1.06);
+        opacity: 0.9;
+        filter: drop-shadow(0 0 4px rgba(158, 65, 43, 0.55));
       }
-      72% {
-        transform: scale(1.04);
-        opacity: 0.96;
+      34% {
+        transform: scale(1.27);
+        opacity: 1;
+        filter: drop-shadow(0 0 8px rgba(158, 65, 43, 0.9));
       }
+    }
+
+    @keyframes begiArnasa {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px) scale(1.035); }
     }
 
     /* ---------- Lámina ---------- */
@@ -179,7 +191,9 @@
       max-width: 100%;
       margin: 0;
       font-size: 2.1rem;
-      line-height: 0.98;
+      line-height: 1.05;
+      font-weight: 700;
+      letter-spacing: -0.045em;
       overflow-wrap: normal;
     }
 
@@ -195,7 +209,7 @@
     .disciplines {
       margin: 18px 0 0;
       color: var(--harri-mute);
-      font-size: 0.84rem;
+      font-size: 0.92rem;
       line-height: 1.7;
       letter-spacing: 0.01em;
     }
@@ -228,7 +242,7 @@
     .intro-copy p {
       margin: 0;
       color: var(--harri);
-      font-size: 1rem;
+      font-size: 1.06rem;
       line-height: 1.5;
       white-space: normal;
       overflow: visible;
@@ -239,14 +253,14 @@
       margin-top: 0.32em;
     }
 
-    /* Aviso de junio con acento Bihotz. */
+    /* Aviso de transición, sin fecha de lanzamiento. */
     .notice {
       margin-top: 22px;
       padding-left: 14px;
       border-left: 1px solid var(--bihotz);
       color: var(--harri);
       font-family: var(--display);
-      font-size: 0.98rem;
+      font-size: 1.03rem;
       letter-spacing: 0.005em;
       line-height: 1.2;
     }
@@ -267,12 +281,13 @@
     }
 
     .bridge {
-      max-width: 22ch;
+      max-width: 30ch;
       margin: 0;
-      color: var(--harri-soft);
+      color: var(--harri);
       font-size: 1.18rem;
+      font-weight: 550;
       line-height: 1.3;
-      letter-spacing: 0.005em;
+      letter-spacing: -0.012em;
     }
 
     .process {
@@ -300,15 +315,16 @@
       margin: 0;
       color: var(--harri);
       font-size: 1.1rem;
-      line-height: 1.1;
+      font-weight: 650;
+      line-height: 1.25;
     }
 
     .step p {
       max-width: 31ch;
       margin: 6px 0 0;
       color: var(--harri-mute);
-      font-size: 0.86rem;
-      line-height: 1.45;
+      font-size: 0.96rem;
+      line-height: 1.5;
     }
 
     .work-links,
@@ -329,15 +345,15 @@
     .work-links a,
     .contact-links a {
       color: var(--harri-soft);
-      font-size: 0.78rem;
-      line-height: 1.35;
+      font-size: 0.95rem;
+      line-height: 1.5;
       text-decoration-color: var(--bihotz);
     }
 
     .work-note {
       color: var(--harri-mute);
-      font-size: 0.78rem;
-      line-height: 1.35;
+      font-size: 0.95rem;
+      line-height: 1.5;
     }
 
     .work-links a:hover,
@@ -367,7 +383,7 @@
 
     .contact-links a {
       color: var(--harri-mute);
-      font-size: 0.84rem;
+      font-size: 0.94rem;
     }
 
     @media (min-width: 480px) {
@@ -384,7 +400,7 @@
       }
 
       .intro-pulse {
-        width: 112px;
+        width: 124px;
       }
 
       .intro-copy {
@@ -392,7 +408,7 @@
       }
 
       .intro-copy p {
-        font-size: 1.06rem;
+        font-size: 1.17rem;
       }
 
       .notice {
@@ -423,12 +439,12 @@
       }
 
       .intro-pulse {
-        width: 148px;
+        width: 160px;
       }
 
       .disciplines {
         margin-top: 14px;
-        font-size: 0.9rem;
+        font-size: 0.98rem;
       }
 
       .intro {
@@ -443,7 +459,7 @@
       }
 
       .intro-copy p {
-        font-size: 1.12rem;
+        font-size: 1.17rem;
       }
 
       .notice {
@@ -484,7 +500,7 @@
 
       .step p {
         margin-top: 8px;
-        font-size: 0.88rem;
+        font-size: 0.98rem;
       }
 
       .work-links {
@@ -530,7 +546,7 @@
       }
 
       .intro-pulse {
-        width: 174px;
+        width: 184px;
       }
     }
 
@@ -563,7 +579,7 @@
       }
 
       .intro-copy p {
-        font-size: 1.04rem;
+        font-size: 1.10rem;
       }
 
       .notice {
@@ -589,13 +605,13 @@
 
       .step p {
         margin-top: 6px;
-        font-size: 0.84rem;
+        font-size: 0.94rem;
       }
 
       .work-links a,
       .work-note,
       .contact-links a {
-        font-size: 0.76rem;
+        font-size: 0.92rem;
       }
 
       .contact {
@@ -604,9 +620,256 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .intro-pulse #begiBarruBihotz {
+      .intro-pulse #begiBarruBihotz,
+      .intro-pulse svg {
         animation: none;
       }
+    }
+
+    /* xxBitartean v0.3: banda tipográfica compartida con LinkedIn y YouTube.
+       PNG públicos: los SVG vectoriales originales permanecen privados. */
+    .disciplines {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: nowrap;
+      width: 100%;
+      gap: clamp(3px, 0.65vw, 10px);
+      margin: 20px 0 0;
+      font-family: var(--display);
+      font-size: clamp(0.68rem, 2.1vw, 1.35rem);
+      font-weight: 650;
+      line-height: 1.35;
+      letter-spacing: -0.028em;
+      color: var(--harri);
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    }
+    .disciplines .discipline-word {
+      color: inherit;
+      padding: 0;
+      opacity: 1;
+      white-space: nowrap;
+    }
+    .discipline-key {
+      flex: 0 0 auto;
+      display: inline-block;
+      width: clamp(20px, 3.3vw, 44px);
+      height: auto;
+      vertical-align: middle;
+    }
+    .contact-links {
+      gap: 0.65rem 1.15rem;
+    }
+    .contact-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      color: var(--harri-soft);
+      font-size: 0.94rem;
+      font-weight: 550;
+      text-decoration-thickness: 1px;
+    }
+    .contact-links a img {
+      display: block;
+      width: 22px;
+      height: 22px;
+      flex: 0 0 auto;
+    }
+    @media (max-width: 480px) {
+      .disciplines {
+        justify-content: center;
+        gap: 3px;
+        font-size: clamp(0.57rem, 2.7vw, 0.84rem);
+        letter-spacing: -0.042em;
+      }
+      .discipline-key {
+        width: clamp(16px, 4.5vw, 22px);
+      }
+      .contact-links a {
+        font-size: 0.88rem;
+      }
+      .contact-links a img {
+        width: 20px;
+        height: 20px;
+      }
+    }
+
+    /* xxBitartean v0.4 · accesos sociales solo con iconos.
+       Etiqueta visible al pasar el ratón o enfocar con el teclado. */
+    .contact-links {
+      align-items: center;
+      gap: 12px;
+    }
+    .contact-links a.social-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      padding: 9px;
+      border: 1px solid var(--harri-faint);
+      border-radius: 13px;
+      background: rgba(11, 20, 18, 0.12);
+      color: var(--harri);
+      text-decoration: none;
+      transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+    }
+    .contact-links a.social-link img {
+      width: 27px;
+      height: 27px;
+      object-fit: contain;
+    }
+    .contact-links a.social-link:hover,
+    .contact-links a.social-link:focus-visible {
+      background: rgba(227, 225, 220, 0.13);
+      border-color: rgba(227, 225, 220, 0.7);
+      transform: translateY(-2px);
+    }
+    .contact-links a.social-link:focus-visible {
+      outline: 2px solid var(--harri);
+      outline-offset: 4px;
+    }
+    .contact-links a.social-link::after {
+      content: attr(data-label);
+      position: absolute;
+      z-index: 5;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      padding: 5px 9px;
+      border-radius: 6px;
+      background: var(--itsas);
+      border: 1px solid var(--harri-faint);
+      color: var(--harri);
+      font-family: var(--text);
+      font-size: 0.82rem;
+      font-weight: 550;
+      line-height: 1.3;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 4px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+    .contact-links a.social-link:hover::after,
+    .contact-links a.social-link:focus-visible::after {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+    @media (max-width: 380px) {
+      .wordmark { font-size: clamp(1.6rem, 8.2vw, 2.1rem); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .contact-links a.social-link,
+      .contact-links a.social-link::after { transition: none; }
+      .contact-links a.social-link:hover,
+      .contact-links a.social-link:focus-visible { transform: none; }
+    }
+
+    /* v0.5 | Segunda fila alineada: lema y disciplinas como una misma unidad. */
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px 24px;
+      margin-top: clamp(18px, 2.6vw, 28px);
+    }
+    .hero-meta .hero-line {
+      flex: 0 0 auto;
+      margin: 0;
+      color: var(--harri);
+      font-size: clamp(1.1rem, 1.7vw, 1.36rem);
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .hero-meta .disciplines {
+      width: auto;
+      min-width: 0;
+      margin: 0 0 1px auto;
+      justify-content: flex-end;
+      gap: clamp(3px, 0.5vw, 8px);
+      font-size: clamp(0.77rem, 1.55vw, 1.14rem);
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+    .hero-meta .discipline-key {
+      width: clamp(18px, 2.3vw, 32px);
+    }
+
+    /* Enlace de trabajo: subrayado Bihotz solo con hover y foco. */
+    .work-links a {
+      text-decoration: none;
+      background-image: linear-gradient(var(--bihotz), var(--bihotz));
+      background-position: 0 100%;
+      background-size: 0% 2px;
+      background-repeat: no-repeat;
+      padding-bottom: 2px;
+      transition: background-size 180ms ease, color 180ms ease;
+    }
+    .work-links a:hover,
+    .work-links a:focus-visible {
+      background-size: 100% 2px;
+      color: var(--harri);
+    }
+
+    /* Iconos sueltos, sin recuadro, borde ni fondo en reposo ni en hover. */
+    .contact-links a.social-link {
+      width: 44px;
+      height: 44px;
+      padding: 5px;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      transition: transform 180ms ease, opacity 180ms ease;
+    }
+    .contact-links a.social-link img {
+      width: 31px;
+      height: 31px;
+    }
+    .contact-links a.social-link:hover,
+    .contact-links a.social-link:focus-visible {
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+      transform: translateY(-2px) scale(1.08);
+    }
+    .contact-links a.social-link:focus-visible {
+      outline: 2px solid var(--harri);
+      outline-offset: 3px;
+    }
+    .contact-links a.social-link::after {
+      border: 0;
+    }
+
+    @media (max-width: 759px) {
+      .hero-meta {
+        align-items: flex-start;
+        gap: 14px;
+      }
+      .hero-meta .disciplines {
+        margin-left: auto;
+        font-size: clamp(0.61rem, 2.75vw, 0.98rem);
+        letter-spacing: -0.042em;
+      }
+      .hero-meta .discipline-key {
+        width: clamp(15px, 3.7vw, 25px);
+      }
+    }
+    @media (max-width: 400px) {
+      .hero-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .hero-meta .disciplines {
+        align-self: center;
+        margin-left: 0;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .work-links a { transition: none; }
     }
   </style>
 </head>
@@ -615,8 +878,16 @@
   <main class="page">
     <section class="hero" aria-labelledby="xanuxenam">
       <h1 class="wordmark" id="xanuxenam">xanuxenam</h1>
-      <p class="hero-line">Sormen xehea.</p>
-      <p class="disciplines">irudia<span aria-hidden="true">·</span>mugimendua<span aria-hidden="true">·</span>edukiak</p>
+      <div class="hero-meta">
+        <p class="hero-line">sormen xehea</p>
+        <p class="disciplines" aria-label="Irudia, mugimendua eta edukiak">
+        <span class="discipline-word">irudia</span>
+        <img class="discipline-key" src="xxIkonoak/xxIkonoKey_gauGardena.png" alt="" aria-hidden="true" width="256" height="121" decoding="async" />
+        <span class="discipline-word">mugimendua</span>
+        <img class="discipline-key" src="xxIkonoak/xxIkonoKey_gauGardena.png" alt="" aria-hidden="true" width="256" height="121" decoding="async" />
+        <span class="discipline-word">edukiak</span>
+        </p>
+      </div>
     </section>
 
     <section class="intro">
@@ -708,7 +979,7 @@
           <p>3D, Unity, Blender eta ingurune elkarreragileak. Irudi digitalaren beste geruzak.</p>
           <ul class="work-links" aria-label="Ikasketa teknikoen loturak">
             <li>
-              <a href="ItzirenPortafolioa/index.html">Aurreko lanen artxiboa</a>
+              <span class="work-note">Hautatutako lanak prestatzen</span>
             </li>
           </ul>
         </li>
@@ -719,7 +990,13 @@
       <a class="email" href="mailto:kaixo@xanuxenam.eus">kaixo@xanuxenam.eus</a>
       <ul class="contact-links" aria-label="Kontakturako loturak">
         <li>
-          <a href="https://www.linkedin.com/in/itziarlejarreta/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="social-link" href="https://www.linkedin.com/in/itziarlejarreta/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (se abre en una pestaña nueva)" data-label="LinkedIn"><img src="xxIkonoak/xxIkonoLinkedin_gauGardena.png" alt="" aria-hidden="true" width="112" height="112" decoding="async" /></a>
+        </li>
+        <li>
+          <a class="social-link" href="https://www.instagram.com/xanuxenam/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (se abre en una pestaña nueva)" data-label="Instagram"><img src="xxIkonoak/xxIkonoInsta_gauGardena.png" alt="" aria-hidden="true" width="112" height="112" decoding="async" /></a>
+        </li>
+        <li>
+          <a class="social-link" href="https://www.youtube.com/@xanuxenam" target="_blank" rel="noopener noreferrer" aria-label="YouTube (se abre en una pestaña nueva)" data-label="YouTube"><img src="xxIkonoak/xxIkonoYouTube_gauGardena.png" alt="" aria-hidden="true" width="112" height="112" decoding="async" /></a>
         </li>
       </ul>
     </section>
