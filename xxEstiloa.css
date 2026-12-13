@@ -1,0 +1,474 @@
+@font-face {
+  font-family: "Manrope";
+  src: url("xxTipografia/Manrope.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+:root {
+  --itsas: #0B1412;
+  --harri: #E3E1DC;
+  --mendi: #496A62;
+  --bihotz: #9E412B;
+
+  --harri-faint: rgba(227, 225, 220, 0.23);
+
+  --text: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --measure: 1080px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--itsas);
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  margin: 0;
+  background: linear-gradient(180deg, var(--itsas) 0%, var(--mendi) 100%);
+  background-attachment: fixed;
+  color: var(--harri);
+  font-family: var(--text);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 12px;
+  z-index: 2;
+  border: 1px solid var(--harri-faint);
+  pointer-events: none;
+}
+
+::selection {
+  background: var(--bihotz);
+  color: var(--harri);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.work-links a span,
+.email span {
+  position: relative;
+}
+
+.work-links a span::after,
+.email span::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 0.34em;
+  background: linear-gradient(var(--bihotz), var(--bihotz)) left center / 0% 100% no-repeat;
+  clip-path: polygon(0 28%, 12% 15%, 25% 7%, 40% 4%, 55% 6%, 70% 13%, 85% 25%, 100% 45%,
+                     85% 39%, 70% 37%, 55% 40%, 40% 47%, 25% 59%, 12% 75%, 0 96%);
+  pointer-events: none;
+}
+
+.work-links a:is(:hover, :focus-visible) span::after,
+.email:is(:hover, :focus-visible) span::after {
+  background-size: 100% 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .work-links a span::after,
+  .email span::after {
+    transition: background-size 320ms ease-in-out;
+  }
+}
+
+a:focus-visible {
+  outline: 2px solid var(--harri);
+  outline-offset: 4px;
+}
+
+h1, h2, p, ol, ul { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+
+.page {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: min(100%, var(--measure));
+  min-height: 100svh;
+  padding: 20px 22px 26px;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+  --tartea: 20px;
+}
+
+.page > * {
+  padding-block: var(--tartea);
+  border-bottom: 1px solid var(--harri-faint);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 29% minmax(0, 1fr);
+  gap: 5%;
+  align-items: center;
+}
+
+.hero h1 {
+  min-width: 0;
+  width: 100%;
+  font-size: 1rem;
+}
+
+.hero h1 img {
+  width: 100%;
+}
+
+.leloak img {
+  width: min(100%, 537.5px);
+  margin-inline: auto;
+}
+
+.isotipoa {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Isotipoa bere horretan geratzen da sarreraren ondoren. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes agertu {
+    from, to {
+      -webkit-mask-image: var(--eduki-maskara, none);
+      mask-image: var(--eduki-maskara, none);
+    }
+    from {
+      opacity: 0;
+      -webkit-mask-position: 50% 100%;
+      mask-position: 50% 100%;
+    }
+    to {
+      opacity: 1;
+      -webkit-mask-position: 50% 0%;
+      mask-position: 50% 0%;
+    }
+  }
+
+  @keyframes erditik {
+    from, to {
+      -webkit-mask-image: var(--isotipo-maskara);
+      mask-image: var(--isotipo-maskara);
+    }
+    from {
+      -webkit-mask-size: 4% 4%;
+      mask-size: 4% 4%;
+    }
+    to {
+      -webkit-mask-size: 230% 230%;
+      mask-size: 230% 230%;
+    }
+  }
+
+  @keyframes kanpotik {
+    from {
+      opacity: 0;
+      transform: translateX(var(--hasiera));
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .isotipoa {
+    --isotipo-maskara: radial-gradient(ellipse closest-side, #000 65%, transparent 100%);
+    -webkit-mask: none center no-repeat;
+    mask: none center no-repeat;
+    animation: erditik 1950ms cubic-bezier(0.32, 0.18, 0.38, 1) backwards;
+  }
+
+  #xxBegiBarru_bihotz_-9E412B {
+    animation: agertu 540ms cubic-bezier(0.32, 0, 0.35, 1) backwards;
+  }
+
+  #xxBegiKanpo_harri_-E3E1DC {
+    animation: agertu 740ms cubic-bezier(0.32, 0, 0.35, 1) 160ms backwards;
+  }
+
+  #xxKey_gau {
+    animation: agertu 840ms cubic-bezier(0.32, 0, 0.35, 1) 390ms backwards;
+  }
+
+  #xxLogoKanpoEzk {
+    --hasiera: -2.5%;
+  }
+
+  #xxLogoKanpoEsk {
+    --hasiera: 2.5%;
+  }
+
+  #xxLogoKanpoEzk,
+  #xxLogoKanpoEsk {
+    transform-box: view-box;
+    animation: kanpotik 1300ms cubic-bezier(0.32, 0, 0.35, 1) 650ms backwards;
+  }
+
+  @keyframes lerroa-agertu {
+    from { border-bottom-color: transparent; }
+    to { border-bottom-color: var(--harri-faint); }
+  }
+
+  .hero {
+    animation: lerroa-agertu 1600ms cubic-bezier(0.35, 0, 0.4, 1) 1200ms backwards;
+  }
+
+  .hero h1,
+  .page > :not(.hero) {
+    --eduki-maskara: linear-gradient(#000 25%, rgba(0, 0, 0, 0.85) 38%, rgba(0, 0, 0, 0.15) 62%, transparent 75%);
+    -webkit-mask: none top / 100% 400% no-repeat;
+    mask: none top / 100% 400% no-repeat;
+  }
+
+  .hero h1 {
+    animation: agertu 1350ms cubic-bezier(0.25, 0.1, 0.38, 1) 780ms backwards;
+  }
+
+  .page > :not(.hero) {
+    animation: agertu 1700ms cubic-bezier(0.25, 0.1, 0.38, 1) 1100ms backwards;
+  }
+
+  .page > :not(.hero):focus-within {
+    opacity: 1 !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+}
+
+.intro-copy {
+  font-size: clamp(1.06rem, 2vw, 1.17rem);
+  line-height: 1.5;
+}
+
+.intro-copy p + p {
+  margin-top: 0.32em;
+}
+
+.notice {
+  margin-top: var(--tartea);
+  padding-left: 14px;
+  border-left: 1px solid var(--bihotz);
+  font-size: 1em;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.process-list {
+  display: grid;
+  gap: 24px 36px;
+}
+
+.step h2 {
+  font-size: clamp(1.1rem, 2vw, 1.18rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.step p {
+  max-width: 31ch;
+  margin-top: 8px;
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.work-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 10px;
+  font-size: 0.95rem;
+}
+
+.work-links a {
+  display: flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.contact,
+.contact-links,
+.email {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.contact {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding-bottom: 16px;
+}
+
+.email {
+  min-height: 44px;
+  min-width: 0;
+  max-width: 100%;
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  font-weight: 600;
+}
+
+.contact img {
+  width: 31px;
+  flex: none;
+}
+
+.contact-links {
+  flex-wrap: wrap;
+}
+
+.contact-links li,
+.social-link {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+.email,
+.social-link {
+  position: relative;
+}
+
+@supports (mask-image: none) or (-webkit-mask-image: none) {
+  .email {
+    --ikonoa: url("xxIkonoak/xxIkonoPosta_gauGarden.png");
+  }
+
+  .social-link[data-label="Instagram"] {
+    --ikonoa: url("xxIkonoak/xxIkonoInsta_gauGarden.png");
+  }
+
+  .social-link[data-label="YouTube"] {
+    --ikonoa: url("xxIkonoak/xxIkonoYouTube_gauGarden.png");
+  }
+
+  .social-link[data-label="LinkedIn"] {
+    --ikonoa: url("xxIkonoak/xxIkonoLinkedin_gauGarden.png");
+  }
+
+  .contact a::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 31px;
+    height: 31px;
+    background: var(--bihotz);
+    -webkit-mask: var(--ikonoa) center / contain no-repeat;
+    mask: var(--ikonoa) center / contain no-repeat;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .contact .email::before {
+    margin-left: 0;
+  }
+
+  .contact a:is(:hover, :focus-visible) img {
+    opacity: 0;
+  }
+
+  .contact a:is(:hover, :focus-visible)::before {
+    opacity: 1;
+  }
+}
+
+.social-link::after {
+  content: attr(data-label);
+  position: absolute;
+  bottom: 100%;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--itsas);
+  font-size: 0.82rem;
+  visibility: hidden;
+}
+
+.social-link:hover::after,
+.social-link:focus-visible::after {
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contact a img,
+  .contact a::before {
+    transition: transform 180ms ease;
+  }
+
+  .contact a:is(:hover, :focus-visible) img,
+  .contact a:is(:hover, :focus-visible)::before {
+    transform: translateY(-2px);
+  }
+}
+
+@media (min-width: 480px) {
+  .page {
+    padding-inline: 30px;
+  }
+}
+
+@media (min-width: 760px) {
+  body::before {
+    inset: 18px;
+  }
+
+  .page {
+    padding: 22px 48px 26px;
+    --tartea: 22px;
+  }
+
+  .process-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1040px) {
+  .page {
+    padding-inline: 56px;
+  }
+}
+
+@media (min-width: 760px) and (max-height: 900px) {
+  .page {
+    padding-block: 16px 20px;
+    --tartea: 14px;
+  }
+
+  .intro-copy {
+    font-size: 1.1rem;
+  }
+
+  .step h2 {
+    font-size: 1.05rem;
+  }
+
+  .step p {
+    margin-top: 6px;
+    font-size: 0.94rem;
+  }
+}
